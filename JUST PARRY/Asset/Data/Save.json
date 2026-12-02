@@ -1,0 +1,18 @@
+{
+    "1": {
+        "cleared": true,
+        "medal": 3
+    },
+    "2": {
+        "cleared": true,
+        "medal": 3
+    },
+    "3": {
+        "cleared": false,
+        "medal": 0
+    },
+    "4": {
+        "cleared": true,
+        "medal": 3
+    }
+}

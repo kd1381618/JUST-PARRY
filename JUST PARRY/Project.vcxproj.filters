@@ -1,0 +1,859 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Library">
+      <UniqueIdentifier>{d5173dcf-2786-4f98-bd55-d03549637dfe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src">
+      <UniqueIdentifier>{80d0a5a9-6779-4863-bede-cc22a4986dc5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Framework">
+      <UniqueIdentifier>{f5928314-3ee2-4e39-abfa-d93aa9ee5891}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Framework\Direct3D">
+      <UniqueIdentifier>{f193abd5-e51c-466e-a937-722bc9175e9a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Framework\Utility">
+      <UniqueIdentifier>{f5d733b1-5031-4659-a9d4-0dd3add1e5fb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Framework\Window">
+      <UniqueIdentifier>{cb022f2a-c5a2-449b-9b70-5110aff8550f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Library\tinygltf">
+      <UniqueIdentifier>{307bfbcd-124f-4ad7-85f5-3fd94f814b1f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Framework\Shader">
+      <UniqueIdentifier>{93543c0c-58fe-4a94-8279-7be3021b65b1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Framework\Shader\SpriteShader">
+      <UniqueIdentifier>{2da4d471-f4e8-4b2d-bdef-b93f91523b8b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application">
+      <UniqueIdentifier>{d0d0f9cf-dabd-4346-bc9a-d9c04cf42372}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Framework\Math">
+      <UniqueIdentifier>{04f33e76-24f0-4a58-9355-5770b3f6f9c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Framework\Audio">
+      <UniqueIdentifier>{2a0de30f-d7e8-4517-a9a1-20de6e434592}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Framework\Shader\PostProcessShader">
+      <UniqueIdentifier>{bfef98c3-f0b2-41b1-b813-6f298072287b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Framework\GameObject">
+      <UniqueIdentifier>{d45ba257-913b-44e3-a012-888d7b6f2b68}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Framework\Input">
+      <UniqueIdentifier>{9bd33b87-53db-4bc0-b98d-80db98f4ba9b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Framework\Direct3D\Polygon">
+      <UniqueIdentifier>{b91bce2d-4487-485a-a855-b2bb6ce0d30b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Framework\Shader\StandardShader">
+      <UniqueIdentifier>{857913be-4481-4606-9719-87518d4a6aeb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Framework\Effekseer">
+      <UniqueIdentifier>{c81b93e4-2f33-496a-985e-98658f1cec51}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Library\imgui">
+      <UniqueIdentifier>{9e2b992a-9c34-450b-a4cf-c4749feebcc6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Framework\Font">
+      <UniqueIdentifier>{66aaa1ee-9cbd-4422-b7c2-7885620d808f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Framework\Utility\KdDebug">
+      <UniqueIdentifier>{8998a2f9-9d4a-46aa-95ef-1d0c2545ca0d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\Scene">
+      <UniqueIdentifier>{a572e10e-6690-4c7c-af7d-7dcf13d1ee2f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\Scene\BaseScene">
+      <UniqueIdentifier>{7f2dd72a-1b1e-4fb4-b0cb-8ea5a69cd1b8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\Scene\GameScene">
+      <UniqueIdentifier>{050f45dd-d558-4156-bcc6-0b010d3265c8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\Scene\TitleScene">
+      <UniqueIdentifier>{6036b8f3-498e-401e-865a-f8632985b816}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject">
+      <UniqueIdentifier>{362e80f9-8c3b-4a87-9e83-f0e4b6d570f6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Camera">
+      <UniqueIdentifier>{cedad702-e70f-4d1b-9fdc-88426f7f436b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Camera\TPSCamera">
+      <UniqueIdentifier>{9627eb29-8018-4836-9747-bf807b6c4dfa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Camera\FPSCamera">
+      <UniqueIdentifier>{cd662ee1-c913-4e31-addc-42ef89e2668c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Chara">
+      <UniqueIdentifier>{897b8f7d-3962-4f14-981c-d334d62c9acd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Chara\Player">
+      <UniqueIdentifier>{1fa98221-aebb-454b-ab5f-5367f40794e7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Chara\Enemy">
+      <UniqueIdentifier>{3398a246-80f2-432f-9660-649da901de22}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Chara\Enemy\Swordsman">
+      <UniqueIdentifier>{46948c7b-f286-4ba6-a2ed-8d7ef84f3fbf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Trap">
+      <UniqueIdentifier>{f6927b70-4dde-4e7f-a1e1-1dd74bf18d46}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Trap\Blade">
+      <UniqueIdentifier>{88c7f4a5-c7a2-49dd-9929-346edb0ca590}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\UI">
+      <UniqueIdentifier>{fd7dc01c-7d54-4783-9dba-3715483a7093}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\UI\GameOverUI">
+      <UniqueIdentifier>{733c92eb-a8c2-4ba6-8082-487a098c85fb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Chara\Enemy\Ninja">
+      <UniqueIdentifier>{1adba162-05ba-4771-86b1-1f86d292e720}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Weapon">
+      <UniqueIdentifier>{6ab5b801-0973-4368-8541-8a07af67a722}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Weapon\Shuriken">
+      <UniqueIdentifier>{99db75ea-031a-4730-a684-70c1fbc35e3c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\UI\TitleUI">
+      <UniqueIdentifier>{210fab72-a11f-46b8-995b-25395a8f5d1c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Tool">
+      <UniqueIdentifier>{e36413b0-ef07-4dcb-9993-e04174f44ac1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Tool\ObjectEditor">
+      <UniqueIdentifier>{904f345f-a9ba-4205-8456-55c5b8c6adc9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Tool\DebugMenu">
+      <UniqueIdentifier>{2dd926b9-ed2d-4630-bda7-ca9320ebfabf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Tool\ParamEditor">
+      <UniqueIdentifier>{1d74d847-27ee-49dc-8df9-632f06e8e35f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Chara\Enemy\Gunner">
+      <UniqueIdentifier>{75d02838-7e22-4d3e-8a87-46fb019f7fbe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Weapon\Bullet">
+      <UniqueIdentifier>{3a80757e-e903-4f23-b6c9-70ef7eea2de2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Title">
+      <UniqueIdentifier>{39c282a7-2f15-4ddd-b3e5-1415cf161c57}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Title\TitleCamera">
+      <UniqueIdentifier>{2c90bd4a-b896-49b1-ade9-f8f60ef015bf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Title\TitleStage">
+      <UniqueIdentifier>{77ee8947-8df2-40e2-a2ef-23a1c9447ae9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\UI\GoalUI">
+      <UniqueIdentifier>{1555c5b8-07a8-472b-bd51-6609682ba331}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\UI\MouseCursor">
+      <UniqueIdentifier>{508753bb-e9d9-43bf-a0b8-c6b1031cb185}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\UI\StageSelectUI">
+      <UniqueIdentifier>{e6f36b06-2591-4372-a2d4-c02c3b7862e0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\UI\CountdownUI">
+      <UniqueIdentifier>{fed2e01c-40ac-43e0-8209-5be585f5b340}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\UI\ClickEffect">
+      <UniqueIdentifier>{01bec7ee-1ca5-43b6-a9f5-ea7efcd37e94}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\UI\KeyGuideUI">
+      <UniqueIdentifier>{2672aa13-54e3-4921-b416-6ad627425eee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\UI\TutorialUI">
+      <UniqueIdentifier>{abe4b35a-499a-42a4-adb4-44fdf30bc4b9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\UI\MedalUI">
+      <UniqueIdentifier>{f13e2faa-9a70-4b15-aacb-6db65d348b8d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\Parts">
+      <UniqueIdentifier>{263dc794-cbdb-4c9b-98f5-8799bf5db5e1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\Common">
+      <UniqueIdentifier>{74789d6e-8c58-4c35-8d49-1b2c5bfbbb51}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Gimmick">
+      <UniqueIdentifier>{f337e71b-69f1-43d2-a1ad-bb7f34cf573b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Gimmick\Checkpoint">
+      <UniqueIdentifier>{56c45fe1-df3c-4b93-aa12-d1bb48583877}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Gimmick\Goal">
+      <UniqueIdentifier>{1efa00bd-d666-483e-8655-fa96e8645b97}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Gimmick\Medal">
+      <UniqueIdentifier>{4d22de22-4f9b-41ff-89e0-38fbfecdab5e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Gimmick\Spawner">
+      <UniqueIdentifier>{b4d45ecc-1e88-47c5-9456-a9e9a9ff41a0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Stage">
+      <UniqueIdentifier>{52ce8d27-cd03-480e-8c42-b1751db8160f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Stage\Light">
+      <UniqueIdentifier>{46d4b25b-7be3-4fc8-a9da-7a0d03bfc3c2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Stage\Sea">
+      <UniqueIdentifier>{faa0d207-e94a-4e73-a01a-1ff13a12c5b9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Stage\Sky">
+      <UniqueIdentifier>{65a70f5e-476b-420e-8190-d915da9f6841}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Stage\Terrains">
+      <UniqueIdentifier>{29bc7aa7-032f-454c-bcc1-66f92b7988cb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Stage\Terrains\StageMesh">
+      <UniqueIdentifier>{e697fe5b-1c41-4fbb-a66a-7daf438a3b8e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Stage\Terrains\TerrainBlock">
+      <UniqueIdentifier>{8c76cf89-c36e-400a-8a26-cade9e09f7c2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Stage\Landscape">
+      <UniqueIdentifier>{9b2761fc-ee62-43b6-aa20-024627c068c4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Stage\Fog">
+      <UniqueIdentifier>{3c090e6f-4b3b-43b1-bf60-e06c493596c1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Trap\Rocket">
+      <UniqueIdentifier>{357b4d5e-5c74-47b2-b6bb-35f9be47279d}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\Pch.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Library\tinygltf\json.hpp">
+      <Filter>Library\tinygltf</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Library\tinygltf\stb_image.h">
+      <Filter>Library\tinygltf</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Library\tinygltf\stb_image_write.h">
+      <Filter>Library\tinygltf</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Library\tinygltf\tiny_gltf.h">
+      <Filter>Library\tinygltf</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\main.h">
+      <Filter>Src\Application</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Framework\Direct3D\KdDirect3D.h">
+      <Filter>Src\Framework\Direct3D</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Framework\Direct3D\KdTexture.h">
+      <Filter>Src\Framework\Direct3D</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Framework\Direct3D\KdBuffer.h">
+      <Filter>Src\Framework\Direct3D</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Direct3D\KdGLTFLoader.h">
+      <Filter>Src\Framework\Direct3D</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Shader\KdShaderManager.h">
+      <Filter>Src\Framework\Shader</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Shader\SpriteShader\KdSpriteShader.h">
+      <Filter>Src\Framework\Shader\SpriteShader</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Framework\Utility\KdUtility.h">
+      <Filter>Src\Framework\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Framework\KdFramework.h">
+      <Filter>Src\Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Library\strconv.h">
+      <Filter>Library</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Framework\Window\KdWindow.h">
+      <Filter>Src\Framework\Window</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Framework\Direct3D\KdMesh.h">
+      <Filter>Src\Framework\Direct3D</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Direct3D\KdModel.h">
+      <Filter>Src\Framework\Direct3D</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Math\KdCollision.h">
+      <Filter>Src\Framework\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Math\KdAnimation.h">
+      <Filter>Src\Framework\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Audio\KdAudio.h">
+      <Filter>Src\Framework\Audio</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Direct3D\KdCamera.h">
+      <Filter>Src\Framework\Direct3D</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Shader\PostProcessShader\KdPostProcessShader.h">
+      <Filter>Src\Framework\Shader\PostProcessShader</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Math\KdCollider.h">
+      <Filter>Src\Framework\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Math\KdEasing.h">
+      <Filter>Src\Framework\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\GameObject\KdGameObject.h">
+      <Filter>Src\Framework\GameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\GameObject\KdGameObjectFactory.h">
+      <Filter>Src\Framework\GameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Input\KdInput.h">
+      <Filter>Src\Framework\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Utility\KdCSVData.h">
+      <Filter>Src\Framework\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Direct3D\Polygon\KdPolygon.h">
+      <Filter>Src\Framework\Direct3D\Polygon</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Direct3D\Polygon\KdSquarePolygon.h">
+      <Filter>Src\Framework\Direct3D\Polygon</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Direct3D\Polygon\KdTrailPolygon.h">
+      <Filter>Src\Framework\Direct3D\Polygon</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Direct3D\KdMaterial.h">
+      <Filter>Src\Framework\Direct3D</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Utility\KdDataStorage.h">
+      <Filter>Src\Framework\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Shader\KdAmbientController.h">
+      <Filter>Src\Framework\Shader</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Math\KdUVAnimation.h">
+      <Filter>Src\Framework\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Shader\KdRenderTargetChange.h">
+      <Filter>Src\Framework\Shader</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Utility\KdFPSController.h">
+      <Filter>Src\Framework\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Shader\StandardShader\KdStandardShader.h">
+      <Filter>Src\Framework\Shader\StandardShader</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Effekseer\KdEffekseerManager.h">
+      <Filter>Src\Framework\Effekseer</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Utility\KdRandom.h">
+      <Filter>Src\Framework\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Library\imgui\imconfig.h">
+      <Filter>Library\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Library\imgui\imgui.h">
+      <Filter>Library\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Library\imgui\imgui_impl_dx11.h">
+      <Filter>Library\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Library\imgui\imgui_impl_win32.h">
+      <Filter>Library\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Library\imgui\imgui_internal.h">
+      <Filter>Library\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Library\imgui\imgui_stdlib.h">
+      <Filter>Library\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Library\imgui\imstb_rectpack.h">
+      <Filter>Library\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Library\imgui\imstb_textedit.h">
+      <Filter>Library\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Library\imgui\imstb_truetype.h">
+      <Filter>Library\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Library\imgui\ja_glyph_ranges.h">
+      <Filter>Library\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Font\KdFont.h">
+      <Filter>Src\Framework\Font</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Utility\KdDebug\KdDebugGUI.h">
+      <Filter>Src\Framework\Utility\KdDebug</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Utility\KdDebug\KdDebugWireFrame.h">
+      <Filter>Src\Framework\Utility\KdDebug</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\Scene\SceneManager.h">
+      <Filter>Src\Application\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\Scene\TitleScene\TitleScene.h">
+      <Filter>Src\Application\Scene\TitleScene</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\Scene\GameScene\GameScene.h">
+      <Filter>Src\Application\Scene\GameScene</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\Scene\BaseScene\BaseScene.h">
+      <Filter>Src\Application\Scene\BaseScene</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Camera\CameraBase.h">
+      <Filter>Src\Application\GameObject\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Camera\TPSCamera\TPSCamera.h">
+      <Filter>Src\Application\GameObject\Camera\TPSCamera</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Camera\FPSCamera\FPSCamera.h">
+      <Filter>Src\Application\GameObject\Camera\FPSCamera</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Chara\Player\Player.h">
+      <Filter>Src\Application\GameObject\Chara\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Chara\Enemy\Swordsman\Swordsman.h">
+      <Filter>Src\Application\GameObject\Chara\Enemy\Swordsman</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Chara\Enemy\EnemyBase.h">
+      <Filter>Src\Application\GameObject\Chara\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\UI\GameOverUI\GameOverUI.h">
+      <Filter>Src\Application\GameObject\UI\GameOverUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Trap\Blade\Blade.h">
+      <Filter>Src\Application\GameObject\Trap\Blade</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Chara\Enemy\Ninja\Ninja.h">
+      <Filter>Src\Application\GameObject\Chara\Enemy\Ninja</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Weapon\Shuriken\Shuriken.h">
+      <Filter>Src\Application\GameObject\Weapon\Shuriken</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\UI\TitleUI\TitleUI.h">
+      <Filter>Src\Application\GameObject\UI\TitleUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Tool\ParamEditor\ParamEditor.h">
+      <Filter>Src\Application\GameObject\Tool\ParamEditor</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Tool\ObjectEditor\ObjectEditor.h">
+      <Filter>Src\Application\GameObject\Tool\ObjectEditor</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Tool\DebugMenu\DebugMenu.h">
+      <Filter>Src\Application\GameObject\Tool\DebugMenu</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Chara\Enemy\Gunner\Gunner.h">
+      <Filter>Src\Application\GameObject\Chara\Enemy\Gunner</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Weapon\Bullet\Bullet.h">
+      <Filter>Src\Application\GameObject\Weapon\Bullet</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Title\TitleStage\TitleStage.h">
+      <Filter>Src\Application\GameObject\Title\TitleStage</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Title\TitleCamera\TitleCamera.h">
+      <Filter>Src\Application\GameObject\Title\TitleCamera</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\UI\GoalUI\GoalUI.h">
+      <Filter>Src\Application\GameObject\UI\GoalUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\UI\MouseCursor\MouseCursor.h">
+      <Filter>Src\Application\GameObject\UI\MouseCursor</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\UI\StageSelectUI\StageSelectUI.h">
+      <Filter>Src\Application\GameObject\UI\StageSelectUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\UI\CountdownUI\CountdownUI.h">
+      <Filter>Src\Application\GameObject\UI\CountdownUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\UI\ClickEffect\ClickEffect.h">
+      <Filter>Src\Application\GameObject\UI\ClickEffect</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\UI\KeyGuideUI\KeyGuideUI.h">
+      <Filter>Src\Application\GameObject\UI\KeyGuideUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\UI\TutorialUI\TutorialUI.h">
+      <Filter>Src\Application\GameObject\UI\TutorialUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Utility\UIPanel.h">
+      <Filter>Src\Framework\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Utility\HitPick.h">
+      <Filter>Src\Framework\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\UI\MedalUI\MedalUI.h">
+      <Filter>Src\Application\GameObject\UI\MedalUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Utility\ParamIO.h">
+      <Filter>Src\Framework\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Chara\CharaBase.h">
+      <Filter>Src\Application\GameObject\Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\Parts\BlobShadow.h">
+      <Filter>Src\Application\Parts</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\Parts\SignRing.h">
+      <Filter>Src\Application\Parts</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\Parts\SplashWatcher.h">
+      <Filter>Src\Application\Parts</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\Common\GameColor.h">
+      <Filter>Src\Application\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\Common\GameData.h">
+      <Filter>Src\Application\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\Common\GameSound.h">
+      <Filter>Src\Application\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\Common\MousePos.h">
+      <Filter>Src\Application\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Gimmick\Checkpoint\Checkpoint.h">
+      <Filter>Src\Application\GameObject\Gimmick\Checkpoint</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Gimmick\Goal\Goal.h">
+      <Filter>Src\Application\GameObject\Gimmick\Goal</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Gimmick\Medal\Medal.h">
+      <Filter>Src\Application\GameObject\Gimmick\Medal</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Gimmick\Spawner\Spawner.h">
+      <Filter>Src\Application\GameObject\Gimmick\Spawner</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Stage\Terrains\StageMesh\StageMesh.h">
+      <Filter>Src\Application\GameObject\Stage\Terrains\StageMesh</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Stage\Terrains\TerrainBlock\TerrainBlock.h">
+      <Filter>Src\Application\GameObject\Stage\Terrains\TerrainBlock</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Stage\Sky\SkyDome.h">
+      <Filter>Src\Application\GameObject\Stage\Sky</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Stage\Sea\Sea.h">
+      <Filter>Src\Application\GameObject\Stage\Sea</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Stage\Light\StageLight.h">
+      <Filter>Src\Application\GameObject\Stage\Light</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Stage\LandScape\Landscape.h">
+      <Filter>Src\Application\GameObject\Stage\Landscape</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Stage\Fog\Fog.h">
+      <Filter>Src\Application\GameObject\Stage\Fog</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Trap\Rocket\Rocket.h">
+      <Filter>Src\Application\GameObject\Trap\Rocket</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\Pch.cpp">
+      <Filter>Src</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\main.cpp">
+      <Filter>Src\Application</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Framework\Direct3D\KdDirect3D.cpp">
+      <Filter>Src\Framework\Direct3D</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Framework\Direct3D\KdTexture.cpp">
+      <Filter>Src\Framework\Direct3D</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Framework\Direct3D\KdBuffer.cpp">
+      <Filter>Src\Framework\Direct3D</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Direct3D\KdGLTFLoader.cpp">
+      <Filter>Src\Framework\Direct3D</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Shader\KdShaderManager.cpp">
+      <Filter>Src\Framework\Shader</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Shader\SpriteShader\KdSpriteShader.cpp">
+      <Filter>Src\Framework\Shader\SpriteShader</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Framework\Window\KdWindow.cpp">
+      <Filter>Src\Framework\Window</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Utility\KdUtility.cpp">
+      <Filter>Src\Framework\Utility</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Framework\Direct3D\KdMesh.cpp">
+      <Filter>Src\Framework\Direct3D</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Direct3D\KdModel.cpp">
+      <Filter>Src\Framework\Direct3D</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Math\KdCollision.cpp">
+      <Filter>Src\Framework\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Math\KdAnimation.cpp">
+      <Filter>Src\Framework\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Audio\KdAudio.cpp">
+      <Filter>Src\Framework\Audio</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Direct3D\KdCamera.cpp">
+      <Filter>Src\Framework\Direct3D</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Shader\PostProcessShader\KdPostProcessShader.cpp">
+      <Filter>Src\Framework\Shader\PostProcessShader</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Math\KdCollider.cpp">
+      <Filter>Src\Framework\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Math\KdEasing.cpp">
+      <Filter>Src\Framework\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\GameObject\KdGameObject.cpp">
+      <Filter>Src\Framework\GameObject</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\GameObject\KdGameObjectFactory.cpp">
+      <Filter>Src\Framework\GameObject</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Input\KdInput.cpp">
+      <Filter>Src\Framework\Input</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Utility\KdCSVData.cpp">
+      <Filter>Src\Framework\Utility</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Direct3D\Polygon\KdSquarePolygon.cpp">
+      <Filter>Src\Framework\Direct3D\Polygon</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Direct3D\Polygon\KdTrailPolygon.cpp">
+      <Filter>Src\Framework\Direct3D\Polygon</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Direct3D\KdMaterial.cpp">
+      <Filter>Src\Framework\Direct3D</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Direct3D\Polygon\KdPolygon.cpp">
+      <Filter>Src\Framework\Direct3D\Polygon</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Shader\KdAmbientController.cpp">
+      <Filter>Src\Framework\Shader</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Math\KdUVAnimation.cpp">
+      <Filter>Src\Framework\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Shader\KdRenderTargetChange.cpp">
+      <Filter>Src\Framework\Shader</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Utility\KdFPSController.cpp">
+      <Filter>Src\Framework\Utility</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Shader\StandardShader\KdStandardShader.cpp">
+      <Filter>Src\Framework\Shader\StandardShader</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Effekseer\KdEffekseerManager.cpp">
+      <Filter>Src\Framework\Effekseer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Library\imgui\imgui.cpp">
+      <Filter>Library\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Library\imgui\imgui_demo.cpp">
+      <Filter>Library\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Library\imgui\imgui_draw.cpp">
+      <Filter>Library\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Library\imgui\imgui_impl_dx11.cpp">
+      <Filter>Library\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Library\imgui\imgui_impl_win32.cpp">
+      <Filter>Library\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Library\imgui\imgui_stdlib.cpp">
+      <Filter>Library\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Library\imgui\imgui_tables.cpp">
+      <Filter>Library\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Library\imgui\imgui_widgets.cpp">
+      <Filter>Library\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Library\imgui\ImGuizmo.cpp">
+      <Filter>Library\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Font\KdFont.cpp">
+      <Filter>Src\Framework\Font</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Utility\KdDebug\KdDebugGUI.cpp">
+      <Filter>Src\Framework\Utility\KdDebug</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Utility\KdDebug\KdDebugWireFrame.cpp">
+      <Filter>Src\Framework\Utility\KdDebug</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\Scene\SceneManager.cpp">
+      <Filter>Src\Application\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\Scene\TitleScene\TitleScene.cpp">
+      <Filter>Src\Application\Scene\TitleScene</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\Scene\GameScene\GameScene.cpp">
+      <Filter>Src\Application\Scene\GameScene</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\Scene\BaseScene\BaseScene.cpp">
+      <Filter>Src\Application\Scene\BaseScene</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Camera\CameraBase.cpp">
+      <Filter>Src\Application\GameObject\Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Camera\TPSCamera\TPSCamera.cpp">
+      <Filter>Src\Application\GameObject\Camera\TPSCamera</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Camera\FPSCamera\FPSCamera.cpp">
+      <Filter>Src\Application\GameObject\Camera\FPSCamera</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Chara\Player\Player.cpp">
+      <Filter>Src\Application\GameObject\Chara\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Chara\Enemy\Swordsman\Swordsman.cpp">
+      <Filter>Src\Application\GameObject\Chara\Enemy\Swordsman</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Chara\Enemy\EnemyBase.cpp">
+      <Filter>Src\Application\GameObject\Chara\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\UI\GameOverUI\GameOverUI.cpp">
+      <Filter>Src\Application\GameObject\UI\GameOverUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Trap\Blade\Blade.cpp">
+      <Filter>Src\Application\GameObject\Trap\Blade</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Chara\Enemy\Ninja\Ninja.cpp">
+      <Filter>Src\Application\GameObject\Chara\Enemy\Ninja</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Weapon\Shuriken\Shuriken.cpp">
+      <Filter>Src\Application\GameObject\Weapon\Shuriken</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\UI\TitleUI\TitleUI.cpp">
+      <Filter>Src\Application\GameObject\UI\TitleUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Tool\ParamEditor\ParamEditor.cpp">
+      <Filter>Src\Application\GameObject\Tool\ParamEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Tool\ObjectEditor\ObjectEditor.cpp">
+      <Filter>Src\Application\GameObject\Tool\ObjectEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Tool\DebugMenu\DebugMenu.cpp">
+      <Filter>Src\Application\GameObject\Tool\DebugMenu</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Chara\Enemy\Gunner\Gunner.cpp">
+      <Filter>Src\Application\GameObject\Chara\Enemy\Gunner</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Weapon\Bullet\Bullet.cpp">
+      <Filter>Src\Application\GameObject\Weapon\Bullet</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Title\TitleStage\TitleStage.cpp">
+      <Filter>Src\Application\GameObject\Title\TitleStage</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Title\TitleCamera\TitleCamera.cpp">
+      <Filter>Src\Application\GameObject\Title\TitleCamera</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\UI\GoalUI\GoalUI.cpp">
+      <Filter>Src\Application\GameObject\UI\GoalUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\UI\MouseCursor\MouseCursor.cpp">
+      <Filter>Src\Application\GameObject\UI\MouseCursor</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\UI\StageSelectUI\StageSelectUI.cpp">
+      <Filter>Src\Application\GameObject\UI\StageSelectUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\UI\CountdownUI\CountdownUI.cpp">
+      <Filter>Src\Application\GameObject\UI\CountdownUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\UI\ClickEffect\ClickEffect.cpp">
+      <Filter>Src\Application\GameObject\UI\ClickEffect</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\UI\KeyGuideUI\KeyGuideUI.cpp">
+      <Filter>Src\Application\GameObject\UI\KeyGuideUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\UI\TutorialUI\TutorialUI.cpp">
+      <Filter>Src\Application\GameObject\UI\TutorialUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\UI\MedalUI\MedalUI.cpp">
+      <Filter>Src\Application\GameObject\UI\MedalUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\Common\GameData.cpp">
+      <Filter>Src\Application\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Gimmick\Checkpoint\Checkpoint.cpp">
+      <Filter>Src\Application\GameObject\Gimmick\Checkpoint</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Gimmick\Goal\Goal.cpp">
+      <Filter>Src\Application\GameObject\Gimmick\Goal</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Gimmick\Medal\Medal.cpp">
+      <Filter>Src\Application\GameObject\Gimmick\Medal</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Gimmick\Spawner\Spawner.cpp">
+      <Filter>Src\Application\GameObject\Gimmick\Spawner</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Stage\Terrains\StageMesh\StageMesh.cpp">
+      <Filter>Src\Application\GameObject\Stage\Terrains\StageMesh</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Stage\Terrains\TerrainBlock\TerrainBlock.cpp">
+      <Filter>Src\Application\GameObject\Stage\Terrains\TerrainBlock</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Stage\Sky\SkyDome.cpp">
+      <Filter>Src\Application\GameObject\Stage\Sky</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Trap\Rocket\Rocket.cpp">
+      <Filter>Src\Application\GameObject\Trap\Rocket</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Src\Framework\Shader\inc_KdCommon.hlsli">
+      <Filter>Src\Framework\Shader</Filter>
+    </None>
+    <None Include="Src\Framework\Shader\SpriteShader\inc_KdSpriteShader.hlsli">
+      <Filter>Src\Framework\Shader\SpriteShader</Filter>
+    </None>
+    <None Include="Src\Framework\Shader\PostProcessShader\inc_KdPostProcessShader.hlsli">
+      <Filter>Src\Framework\Shader\PostProcessShader</Filter>
+    </None>
+    <None Include="Src\Framework\Shader\StandardShader\inc_KdStandardShader.hlsli">
+      <Filter>Src\Framework\Shader\StandardShader</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="Src\Framework\Shader\SpriteShader\KdSpriteShader_PS.hlsl">
+      <Filter>Src\Framework\Shader\SpriteShader</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Framework\Shader\SpriteShader\KdSpriteShader_VS.hlsl">
+      <Filter>Src\Framework\Shader\SpriteShader</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Framework\Shader\PostProcessShader\KdPostProcessShader_PS_Blur.hlsl">
+      <Filter>Src\Framework\Shader\PostProcessShader</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Framework\Shader\PostProcessShader\KdPostProcessShader_VS.hlsl">
+      <Filter>Src\Framework\Shader\PostProcessShader</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Framework\Shader\PostProcessShader\KdPostProcessShader_PS_DoF.hlsl">
+      <Filter>Src\Framework\Shader\PostProcessShader</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Framework\Shader\PostProcessShader\KdPostProcessShader_PS_Bright.hlsl">
+      <Filter>Src\Framework\Shader\PostProcessShader</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Framework\Shader\StandardShader\KdStandardShader_PS_GenDepthMapFromLight.hlsl">
+      <Filter>Src\Framework\Shader\StandardShader</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Framework\Shader\StandardShader\KdStandardShader_PS_Lit.hlsl">
+      <Filter>Src\Framework\Shader\StandardShader</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Framework\Shader\StandardShader\KdStandardShader_PS_UnLit.hlsl">
+      <Filter>Src\Framework\Shader\StandardShader</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Framework\Shader\StandardShader\KdStandardShader_VS_GenDepthMapFromLight.hlsl">
+      <Filter>Src\Framework\Shader\StandardShader</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Framework\Shader\StandardShader\KdStandardShader_VS_Lit.hlsl">
+      <Filter>Src\Framework\Shader\StandardShader</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Framework\Shader\StandardShader\KdStandardShader_VS_UnLit.hlsl">
+      <Filter>Src\Framework\Shader\StandardShader</Filter>
+    </FxCompile>
+  </ItemGroup>
+</Project>

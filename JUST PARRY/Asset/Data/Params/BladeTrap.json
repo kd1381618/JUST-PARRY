@@ -1,0 +1,11 @@
+{
+    "flareLeadFrames": 15.0,
+    "flareSize": 1.0,
+    "ringColor": [
+        0.009803950786590576,
+        1.0,
+        0.9708763360977173,
+        1.0
+    ],
+    "ringLeadFrames": 40.0
+}
