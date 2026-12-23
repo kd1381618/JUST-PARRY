@@ -9,7 +9,7 @@ void Bullet::Init()
 	// 調整値をJSONで上書きする。ファイルが無ければ既定値のまま動く
 	ParamIO::Load(m_p, "Bullet");
 
-	m_pDebugWire = std::make_unique<KdDebugWireFrame>();
+	m_pDebugWire = std::make_unique<DebugWireFrame>();
 	m_model = KdAssets::Instance().m_modeldatas.GetData("Asset/Models/Weapon/Bullet/Bullet.gltf");
 
 	m_life = m_p.lifespan;   // 残りフレームを設定値から初期化
@@ -86,13 +86,9 @@ void Bullet::PostUpdate()
 // 1点で当たり判定をする。当たって処理まで済ませたらtrue
 bool Bullet::HitAt(const Math::Vector3& center)
 {
-	//球判定用の変数を用意
 	KdCollider::SphereInfo sphere;
-	//球の中心座標
 	sphere.m_sphere.Center = center;
-	//球の半径を設定
 	sphere.m_sphere.Radius = 0.2f;
-	//当たり判定をしたいタイプを設定
 	sphere.m_type = KdCollider::TypeDamage;
 	//デバック
 	if (SceneManager::Instance().IsDebugDraw(DebugDraw::Weapon))
@@ -120,7 +116,7 @@ bool Bullet::HitAt(const Math::Vector3& center)
 			}
 			else
 			{
-				spPlayer->OnHit();
+				spPlayer-> OnShot();
 				Destroy();
 			}
 			return true;

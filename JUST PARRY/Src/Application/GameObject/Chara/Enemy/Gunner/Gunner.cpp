@@ -10,7 +10,7 @@ void Gunner::Init()
 	ParamIO::Load(m_ep, "EnemyBase");
 	ParamIO::Load(m_p, "Gunner");
 
-	m_pDebugWire = std::make_unique<KdDebugWireFrame>();
+	m_pDebugWire = std::make_unique<DebugWireFrame>();
 
 	m_modelWork.SetModelData("Asset/Models/Chara/GunnerV2/GunnerV2.gltf");
 

@@ -125,5 +125,5 @@ protected:
 	std::unique_ptr<KdCollider> m_pCollider = nullptr;
 
 	// デバッグ情報クラス
-	std::unique_ptr<KdDebugWireFrame> m_pDebugWire = nullptr;
+	std::unique_ptr<DebugWireFrame> m_pDebugWire = nullptr;
 };

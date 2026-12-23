@@ -54,7 +54,9 @@ public:
 	void ReloadParams()override { ParamIO::Load(m_p, "Player"); }
 
 	// 死因。奈落と被弾で演出を変えるのに使う。
-	enum class DeathCause { Hit, Fall };
+	enum class DeathCause { Hit, Fall, Shot };
+	void OnShot();
+	DeathCause GetDeathCause()const { return m_deathCause ; }
 
 	// 死亡処理そのもの
 	void Die(DeathCause cause = DeathCause::Hit);
@@ -160,7 +162,7 @@ private:
 	void UpdateFootstep();
 
 	// ---- Update の中身 ----
-	void UpdateDebugBox();        // 当たり判定の箱をデバッグ表示する
+	void UpdateDebugCapsule();        // 当たり判定の箱をデバッグ表示する
 	void UpdateJumpBuffer();      // ジャンプの先行入力を数フレーム覚える
 	void UpdateAutoRunIfActive(); // 走ってよい状態の時だけ前進する
 	void UpdateByState();         // 今の状態に対応する更新を呼ぶ
@@ -183,6 +185,8 @@ private:
 	// エフェクトを出すまでの残りフレーム。
 	// 同じパリィで複数弾いた時に重ねて出さないための間引き
 	int m_parryEffectWait = 0;
+
+	void HitBy(DeathCause cause);
 
 	// モデルの向きのずれ。基底の UpdateWorldMatrix から呼ばれる
 	float ModelYawOffset()const override { return m_p.modelYawOffset; }
@@ -268,6 +272,10 @@ private:
 		float blobAlpha = 1.0f;         // 濃さの倍率
 		float blobLift = 0.03f;         // 床から浮かせる高さ。
 
+		// ---- 先読み経路のデバッグ帯 ----
+		float predictBandWidth = 0.3f;  // 帯の幅
+		float predictBandLift = 0.05f;  // 床から浮かせる高さ
+
 		// ---- その他 ----
 		// 敵の偏差射撃に渡す速度の上限。
 		float maxAimVelocity = 0.35f;
@@ -311,6 +319,8 @@ private:
 			f("blobMinScale",    blobMinScale);
 			f("blobAlpha",       blobAlpha);
 			f("blobLift",        blobLift);
+			f("predictBandWidth", predictBandWidth);
+			f("predictBandLift",  predictBandLift);
 			f("maxAimVelocity", maxAimVelocity);
 			f("sideLeadScale", sideLeadScale);
 			f("modelYawOffset", modelYawOffset);
@@ -366,11 +376,15 @@ private:
 
 	bool m_alive = true;
 
+	DeathCause m_deathCause = DeathCause::Hit;   // 死因
+
 	// 先読みの軌跡。[0]が今の位置、[n]がnフレーム後
 	std::array<Math::Vector3, kPredictFrames + 1> m_predictPath;
 	// 予測全体を囲む箱。罠の足切りに使う
 	Math::Vector3 m_predictMin = Math::Vector3::Zero;
 	Math::Vector3 m_predictMax = Math::Vector3::Zero;
+	// 予測経路のデバッグ表示。線は1pxしか出ないので帯ポリゴンで描く
+	KdTrailPolygon m_predictTrail;
 
 	// ---- 開始前のカウント ----
 	int m_waitTimer = 0;      // 走り出すまでの残りフレーム

@@ -1,3 +1,5 @@
 {
-    "signLeadFrames": 32.0
+    "releaseFrame": 35.0,
+    "shotAnimSpeed": 3.0,
+    "signLeadFrames": 35.0
 }

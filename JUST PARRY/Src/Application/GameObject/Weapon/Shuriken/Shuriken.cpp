@@ -9,7 +9,7 @@ void Shuriken::Init()
 	// 調整値をJSONで上書きする。ファイルが無ければ既定値のまま動く
 	ParamIO::Load(m_p, "Shuriken");
 
-	m_pDebugWire = std::make_unique<KdDebugWireFrame>();
+	m_pDebugWire = std::make_unique<DebugWireFrame>();
 	m_model = KdAssets::Instance().m_modeldatas.GetData("Asset/Models/Weapon/Shuriken/Shuriken.gltf");
 
 	m_life = m_p.lifespan;   // 残りフレームを設定値から初期化
@@ -71,13 +71,9 @@ Math::Vector3 Shuriken::CalcReflectDir(const Math::Vector3& backDir) const
 
 void Shuriken::PostUpdate()
 {
-	//球判定用の変数を用意
 	KdCollider::SphereInfo sphere;
-	//球の中心座標
 	sphere.m_sphere.Center = m_pos;
-	//球の半径を設定
 	sphere.m_sphere.Radius = 0.2f;
-	//当たり判定をしたいタイプを設定
 	sphere.m_type = KdCollider::TypeDamage;
 	//デバック
 	if (SceneManager::Instance().IsDebugDraw(DebugDraw::Weapon))

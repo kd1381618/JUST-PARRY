@@ -7,7 +7,7 @@ void Medal::Init()
 	// 調整値をJSONで上書きする。ファイルが無ければ既定値のまま動く
 	ParamIO::Load(m_p, "Medal");
 
-	m_pDebugWire = std::make_unique<KdDebugWireFrame>();
+	m_pDebugWire = std::make_unique<DebugWireFrame>();
 	m_model = KdAssets::Instance().m_modeldatas.GetData("Asset/Models/Item/Medal/Medal.gltf");
 
 	// エディタのクリック選択用。

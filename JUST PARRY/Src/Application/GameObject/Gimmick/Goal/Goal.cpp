@@ -5,7 +5,7 @@
 
 void Goal::Init()
 {
-	m_pDebugWire = std::make_unique<KdDebugWireFrame>();
+	m_pDebugWire = std::make_unique<DebugWireFrame>();
 	m_mWorld = Math::Matrix::CreateTranslation(m_pos);
 
 	//エディタでクリック選択するための球を登録。

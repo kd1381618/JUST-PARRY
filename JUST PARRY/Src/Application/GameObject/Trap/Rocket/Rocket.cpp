@@ -8,7 +8,7 @@ void RocketTrap::Init()
 	// 調整値をJSONで上書きする。ファイルが無ければ既定値のまま動く
 	ParamIO::Load(m_p, "RocketTrap");
 
-	m_pDebugWire = std::make_unique<KdDebugWireFrame>();
+	m_pDebugWire = std::make_unique<DebugWireFrame>();
 
 	m_model = KdAssets::Instance().m_modeldatas.GetData("Asset/Models/Trap/Rocket/rocket.gltf");
 
@@ -25,7 +25,7 @@ void RocketTrap::Init()
 	UpdateWorldMatrix();
 }
 
-// モデルの頂点を走査して「高さ→半径」の表を作る。
+// モデルの辺を刻んだ点から「高さ→半径」の表を作る。
 void RocketTrap::BuildHitProfile()
 {
 	m_profile.assign(kProfileBins, -1.0f);
@@ -183,27 +183,41 @@ float RocketTrap::RadiusAtY(float y)const
 
 bool RocketTrap::IsHitShape(const Math::Vector3& playerPos, float radiusAdd)const
 {
-	// プレイヤー座標をクリスタルのローカル空間へ:傾いた形状をまっすぐに戻して1式で判定する
-	Math::Matrix invWorld = m_mWorld.Invert();
+	if (m_profile.empty()) { return false; }
 
-	//足元、胴体、頭の3点で当たり判定
-	std::array samples = {
-		playerPos,
-		playerPos + Math::Vector3(0, 0.9f, 0),
-		playerPos + Math::Vector3(0, 1.8f, 0),
-	};
+	const float span = m_profileMaxY - m_profileMinY;
+	if (span < 0.0001f) { return false; }
 
-	for (const auto& s : samples)
+	// プレイヤーのカプセルをローカル空間へ
+	const Math::Matrix invWorld = m_mWorld.Invert();
+	const Math::Vector3 a = Math::Vector3::Transform(playerPos + Math::Vector3(0, 0.3f, 0), invWorld);
+	const Math::Vector3 b = Math::Vector3::Transform(playerPos + Math::Vector3(0, 1.5f, 0), invWorld);
+
+	const float rAdd = radiusAdd + 0.3f;
+
+	// ---- 全体を囲む円柱で除外 ----
+	if (!IntersectsSegmentCylinder(a, b,
+		(m_profileMinY + m_profileMaxY) * 0.5f,    // 全体の中心の高さ
+		span*0.5f+rAdd ,						   // 全体の半分の高さ + rAdd
+		m_profileMaxR*m_p.hitScale+rAdd ))         // 最大半径 * hitScale + rAdd
 	{
-		Math::Vector3 lp = Math::Vector3::Transform(s, invWorld);
+		return false;
+	}
 
-		float r = RadiusAtY(lp.y);
-		if (r <= 0.0f) { continue; }
-		r += radiusAdd;
+	// ---- 段ごとに判定 ----
+	const float step = span / (kProfileBins - 1);   // 1段の高さ
 
-		// XZ平面の距離がその高さの半径以内か
-		float distSqr = lp.x * lp.x + lp.z * lp.z;
-		if (distSqr <= r * r) { return true; }
+	for (int i = 0; i + 1 < kProfileBins; i++)
+	{
+		const float yLo = m_profileMinY + step * i;
+
+		if (IntersectsSegmentCylinder(a, b,
+			yLo+step*0.5f,													 // この段の中心の高さ
+			step*0.5f+rAdd ,												 // 1段の半分の高さ + rAdd
+			std::max(m_profile[i], m_profile[i + 1]) * m_p.hitScale + rAdd)) // この段の半径 * hitScale + rAdd
+		{
+			return true;
+		}
 	}
 	return false;
 }

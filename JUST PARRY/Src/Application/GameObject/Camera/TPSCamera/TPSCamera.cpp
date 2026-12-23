@@ -51,9 +51,6 @@ void TPSCamera::PostUpdate()
 	}
 
 	// カメラの回転
-	// Ctrl押してない かつ 編集モードじゃない かつ UIにマウスを渡していない 時だけ
-	// マウスでカメラを回す。
-	// (編集モード中はImGuiを、ゴール画面中はボタンを操作させる)
 	if (m_mouseMoveFlg == false
 		&& !SceneManager::Instance().IsEditMode()
 		&& !SceneManager::Instance().IsCursorFree())
@@ -73,7 +70,7 @@ void TPSCamera::PostUpdate()
 // カメラとプレイヤーの間に地形があったら、その手前までカメラを寄せる。
 void TPSCamera::UpdateAvoidTerrain(const Math::Vector3& targetPos)
 {
-	// 注視点(プレイヤーの少し上)。ここから見て、どこまで下がれるかを調べる
+	// 注視点(プレイヤーの少し上)。
 	Math::Vector3 eye = targetPos;
 	eye.y += m_p.eyeOffset.y;
 
@@ -92,7 +89,7 @@ void TPSCamera::UpdateAvoidTerrain(const Math::Vector3& targetPos)
 	// 全対象を調べて「一番手前の交点」を採用する
 	float nearest = dist;
 	bool hit = false;
-	// 登録リストではなくシーン全体を見る。
+
 	for (auto& spGameObj : SceneManager::Instance().GetObjList())
 	{
 		std::list<KdCollider::CollisionResult> retRayList;
@@ -179,7 +176,7 @@ void TPSCamera::UpdateFreeCamera()
 	// 回転行列(m_DegAngから)
 	m_mRotation = GetRotationMatrix();
 
-	// ---- WASDで移動(常時) / Space=上 Ctrl=下 / Shift=速く ----
+	// ---- WASDで移動(常時) / Space=上 Ctrl=下 / Shift=加速 ----
 	Math::Vector3 fwd   = m_mRotation.Backward();
 	Math::Vector3 right = m_mRotation.Right();
 

@@ -1,5 +1,6 @@
 {
     "detectRange": 14.0,
+    "flareLeadFrames": 20.0,
     "flareSize": 0.5,
     "landEffectSize": 0.800000011920929,
     "spawnDropHeight": 5.0,

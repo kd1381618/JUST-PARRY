@@ -10,7 +10,7 @@ void Ninja::Init()
 	ParamIO::Load(m_ep, "EnemyBase");
 	ParamIO::Load(m_p, "Ninja");
 
-	m_pDebugWire = std::make_unique<KdDebugWireFrame>();
+	m_pDebugWire = std::make_unique<DebugWireFrame>();
 	
 	
 	m_modelWork.SetModelData("Asset/Models/Chara/Ninja/ninjatest.gltf");

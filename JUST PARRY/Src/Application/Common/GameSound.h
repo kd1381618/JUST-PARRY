@@ -28,6 +28,7 @@ namespace GameSound
 
 	// ---- UI ----
 	inline const char* const Slash = "Asset/Sounds/SE/Slash.wav";
+	inline const char* const Underwater = "Asset/Sounds/SE/Underwater.wav";
 	// 開始前のカウント
 	// カーソルがボタンに乗った瞬間
 	inline const char* const Button = "Asset/Sounds/SE/Button.wav";
@@ -61,6 +62,7 @@ namespace GameSound
 	inline constexpr float VolFall = 0.8f;
 	inline constexpr float VolSummon = 0.2f;
 	inline constexpr float VolSlash = 0.8f;
+	inline constexpr float VolUnderwater = 0.4f;
 	inline constexpr float VolSign = 3.0f;
 	inline constexpr float VolGun = 2.0f;
 	inline constexpr float VolBlade = 1.0f;

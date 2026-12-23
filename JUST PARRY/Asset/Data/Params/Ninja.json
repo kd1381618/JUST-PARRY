@@ -1,3 +1,4 @@
 {
-    "releaseFrame": 30.0
+    "releaseFrame": 30.0,
+    "signLeadFrames": 25.0
 }

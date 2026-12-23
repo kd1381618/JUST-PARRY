@@ -3,7 +3,7 @@
 
 void Spawner::Init()
 {
-	m_pDebugWire = std::make_unique<KdDebugWireFrame>();
+	m_pDebugWire = std::make_unique<DebugWireFrame>();
 	m_mWorld = Math::Matrix::CreateTranslation(m_pos);
 
 	// 見た目を持たないので、エディタでクリック選択するための小さな球を登録しておく

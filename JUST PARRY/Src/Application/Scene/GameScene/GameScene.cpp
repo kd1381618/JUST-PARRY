@@ -83,6 +83,14 @@ void GameScene::UpdateGameOver()
 	if (player && player->IsDead() && !m_gameOver)
 	{
 		gameoverui = std::make_shared<GameOverUI>();
+		GameOverUI::FailedKind kind = GameOverUI::FailedKind::Slash;
+		switch (player->GetDeathCause())
+		{
+		case Player::DeathCause::Shot: kind = GameOverUI::FailedKind::Shot ; break;
+		case Player::DeathCause::Fall: kind = GameOverUI::FailedKind::Sink ; break;
+		default: break;
+		}
+		gameoverui->SetKind(kind);
 		gameoverui->Init();
 		m_objList.push_back(gameoverui);
 		m_gameOver = true;

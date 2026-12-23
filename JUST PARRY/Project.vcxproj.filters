@@ -226,6 +226,9 @@
     <Filter Include="Src\Application\GameObject\Trap\Rocket">
       <UniqueIdentifier>{357b4d5e-5c74-47b2-b6bb-35f9be47279d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Src\Framework\Utility\Debug">
+      <UniqueIdentifier>{385d4569-9455-4cd6-b84e-d0e6707cdb25}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Pch.h">
@@ -549,6 +552,12 @@
     <ClInclude Include="Src\Application\GameObject\Trap\Rocket\Rocket.h">
       <Filter>Src\Application\GameObject\Trap\Rocket</Filter>
     </ClInclude>
+    <ClInclude Include="Src\Framework\Math\Collision.h">
+      <Filter>Src\Framework\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Framework\Utility\Debug\DebugWireFrame.h">
+      <Filter>Src\Framework\Utility\Debug</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Pch.cpp">
@@ -802,6 +811,9 @@
     </ClCompile>
     <ClCompile Include="Src\Application\GameObject\Trap\Rocket\Rocket.cpp">
       <Filter>Src\Application\GameObject\Trap\Rocket</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Framework\Utility\Debug\DebugWireFrame.cpp">
+      <Filter>Src\Framework\Utility\Debug</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

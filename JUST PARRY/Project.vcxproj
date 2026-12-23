@@ -333,6 +333,7 @@
     <ClInclude Include="Src\Framework\GameObject\KdGameObject.h" />
     <ClInclude Include="Src\Framework\GameObject\KdGameObjectFactory.h" />
     <ClInclude Include="Src\Framework\Input\KdInput.h" />
+    <ClInclude Include="Src\Framework\Math\Collision.h" />
     <ClInclude Include="Src\Framework\Math\KdCollider.h" />
     <ClInclude Include="Src\Framework\Math\KdEasing.h" />
     <ClInclude Include="Src\Framework\KdFramework.h" />
@@ -348,6 +349,7 @@
     <ClInclude Include="Src\Framework\Shader\KdAmbientController.h" />
     <ClInclude Include="Src\Framework\Shader\KdRenderTargetChange.h" />
     <ClInclude Include="Src\Framework\Shader\StandardShader\KdStandardShader.h" />
+    <ClInclude Include="Src\Framework\Utility\Debug\DebugWireFrame.h" />
     <ClInclude Include="Src\Framework\Utility\HitPick.h" />
     <ClInclude Include="Src\Framework\Utility\KdDataStorage.h" />
     <ClInclude Include="Src\Framework\Utility\KdCSVData.h" />
@@ -442,6 +444,7 @@
     <ClCompile Include="Src\Framework\Shader\KdAmbientController.cpp" />
     <ClCompile Include="Src\Framework\Shader\KdRenderTargetChange.cpp" />
     <ClCompile Include="Src\Framework\Shader\StandardShader\KdStandardShader.cpp" />
+    <ClCompile Include="Src\Framework\Utility\Debug\DebugWireFrame.cpp" />
     <ClCompile Include="Src\Framework\Utility\KdCSVData.cpp" />
     <ClCompile Include="Src\Framework\Utility\KdDebug\KdDebugGUI.cpp" />
     <ClCompile Include="Src\Framework\Utility\KdDebug\KdDebugWireFrame.cpp" />

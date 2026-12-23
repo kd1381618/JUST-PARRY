@@ -167,6 +167,7 @@ bool SceneManager::IsCursorFree()const
 
 void SceneManager::ChangeScene(SceneType _sceneType)
 {
+	m_readPause = false; 
 	KdEffekseerManager::GetInstance().StopAllEffect();
 
 	KdAudioManager::Instance().StopAllSound();

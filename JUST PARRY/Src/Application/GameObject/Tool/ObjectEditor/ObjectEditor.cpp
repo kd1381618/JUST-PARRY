@@ -15,7 +15,7 @@
 
 void ObjectEditor::Init()
 {
-	m_pDebugWire = std::make_unique<KdDebugWireFrame>();
+	m_pDebugWire = std::make_unique<DebugWireFrame>();
 
 	//オブジェクト登録  // ↓m_wpTargetを使うためのキャプチャ
 	m_factory["Blade"] = [this](const ObjectData& d) 
@@ -192,6 +192,7 @@ void ObjectEditor::DrawEditTabs()
 }
 
 // CreateFromYawPitchRoll(Z→X→Y順)で作った行列から、同じ順のオイラー角(度)を取り出す。
+// ImGuizmoのDecomposeMatrixToComponentsはX→Y→Z順なので、使うと向きが変わる
 static Math::Vector3 ExtractRotDegrees(const Math::Matrix& m)
 {
 	const float s = std::clamp(-m._32, -1.0f, 1.0f);

@@ -8,7 +8,7 @@ void Checkpoint::Init()
 	// 調整値をJSONで上書きする。ファイルが無ければ既定値のまま動く
 	ParamIO::Load(m_p, "Checkpoint");
 
-	m_pDebugWire = std::make_unique<KdDebugWireFrame>();
+	m_pDebugWire = std::make_unique<DebugWireFrame>();
 	m_mWorld = Math::Matrix::CreateTranslation(m_pos);
 
 	m_gate = std::make_shared<KdSquarePolygon>();

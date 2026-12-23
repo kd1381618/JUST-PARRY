@@ -70,7 +70,7 @@ static void PreloadAssets()
 		GameSound::Sword, GameSound::Throw, GameSound::Summon,
 		GameSound::Sign,  GameSound::Slash, GameSound::Warp,
 		GameSound::Gun,   GameSound::Medal,  GameSound::Splash,
-		GameSound::Count321, GameSound::CountGo,
+		GameSound::Count321, GameSound::CountGo,GameSound::Underwater,
 		GameSound::Button, GameSound::Checkpoint, GameSound::Blade,
 		GameSound::TitleBgm, GameSound::GameBgm,
 	};

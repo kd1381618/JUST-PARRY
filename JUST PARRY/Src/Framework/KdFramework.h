@@ -51,6 +51,7 @@
 #include "Math/KdUVAnimation.h"
 // メッシュとポリゴンの接触判定
 #include "Math/KdCollision.h"
+#include"Math/Collision.h"
 // 当たり判定登録
 #include "Math/KdCollider.h"
 // 数値に緩急を付ける機能
@@ -68,6 +69,7 @@
 
 // デバッグ機能
 #include "Utility/KdDebug/KdDebugWireFrame.h"
+#include"Utility/Debug/DebugWireFrame.h"
 #include "Utility/KdDebug/KdDebugGUI.h"
 
 // ゲームオブジェクト関連

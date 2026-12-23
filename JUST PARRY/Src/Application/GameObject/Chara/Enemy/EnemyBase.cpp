@@ -240,7 +240,6 @@ void EnemyBase::UpdateSignRing(float remainFrames, float leadFrames)
 		return;
 	}
 
-	// 光は攻撃の少し前に出す。
 	if (!m_flareDone && m_ep.flareEnable && remainFrames <= m_ep.flareLeadFrames)
 	{
 		m_flareDone = true;

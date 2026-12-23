@@ -9,7 +9,7 @@ void BladeTrap::Init()
 	// 調整値をJSONで上書きする。ファイルが無ければ既定値のまま動く
 	ParamIO::Load(m_p, "BladeTrap");
 
-	m_pDebugWire = std::make_unique<KdDebugWireFrame>();
+	m_pDebugWire = std::make_unique<DebugWireFrame>();
 	//モデルの読み込み
 	//ポインタのままでは使い物にならないので、実体化
 	m_model=KdAssets::Instance().m_modeldatas.GetData("Asset/Models/Trap/Blade/Blade.gltf");
@@ -72,9 +72,8 @@ void BladeTrap::PostUpdate()
 	// デバッグ表示は編集モード中も出す(配置しながら判定範囲を確認したいため)
 	if (SceneManager::Instance().IsDebugDraw(DebugDraw::Trap))
 	{
-		Math::Matrix dbgMat = Math::Matrix::CreateTranslation(0, m_centerLocalY, 0) * m_mWorld;
-		m_pDebugWire->AddDebugBox(dbgMat, Math::Vector3(m_radius, m_halfHeight, m_radius),
-			Math::Vector3::Zero, true, kGreenColor);
+		m_pDebugWire->AddDebugCylinder(m_mWorld, m_radius + 0.3f,
+			m_centerLocalY, m_halfHeight + 0.3f, kGreenColor);
 	}
 
 	if (SceneManager::Instance().IsEditMode())
@@ -228,25 +227,10 @@ void BladeTrap::DrawBright()
 bool BladeTrap::WouldHit(const Math::Vector3& playerPos, float radiusAdd)const
 {
 	const Math::Matrix invWorld = m_mWorld.Invert();
-	const float r = m_radius + radiusAdd;
-
-	const std::array samples = {
-		playerPos,
-		playerPos + Math::Vector3(0, 0.9f, 0),
-		playerPos + Math::Vector3(0, 1.8f, 0),
-	};
-
-	return std::ranges::any_of(samples,
-		[&](const Math::Vector3& s)
-		{
-			const Math::Vector3 lp = Math::Vector3::Transform(s, invWorld);
-
-			// XZ平面の中心からの距離と、Y(厚み方向)の両方が収まっていれば円柱の中
-			const float distSqr = lp.x * lp.x + lp.z * lp.z;
-			const float dy = lp.y - m_centerLocalY;
-
-			return distSqr <= r * r && fabsf(dy) <= m_halfHeight + radiusAdd;
-		});
+	const float r = m_radius + radiusAdd + 0.3f;
+	Math::Vector3 a = Math::Vector3::Transform(playerPos+Math::Vector3(0,0.3f,0), invWorld);
+	Math::Vector3 b = Math::Vector3::Transform(playerPos + Math::Vector3(0, 1.5f, 0), invWorld);
+	return IntersectsSegmentCylinder(a, b, m_centerLocalY, m_halfHeight + radiusAdd + 0.3f, r);
 }
 
 // 合図を消す。

@@ -11,14 +11,18 @@ void Player::Init()
 	ParamIO::Load(m_p, "Player");
 
 	//デバック用
-	m_pDebugWire = std::make_unique<KdDebugWireFrame>();
+	m_pDebugWire = std::make_unique<DebugWireFrame>();
+
+	m_predictTrail.SetMaterial(std::make_shared<KdMaterial>());
+	m_predictTrail.SetLength(kPredictFrames + 1);
+	m_predictTrail.SetPattern(KdTrailPolygon::Trail_Pattern::eBillboard);
 
 	m_modelWork.SetModelData("Asset/Models/Chara/PlayerV2/PlayerV2.gltf");
 
 	m_blobShadow.Init();   // 足元の丸影
 
 	m_animator.SetAnimation(m_modelWork.GetAnimation("Armature|Idle_Loop"), true);
-	// 1フレーム目の姿勢をここで当てておく。
+	// 1フレーム目の姿勢
 	m_animator.AdvanceTime(m_modelWork.WorkNodes(), 0.0f);   // 0なので時間は進まない
 	m_animState = State::Run;
 	m_pos = { 0,0,0 };
@@ -33,7 +37,7 @@ void Player::Init()
 
 	UpdateWorldMatrix();
 
-	// 開始していきなり走り出さないように、カウントを待つ
+	//カウントを待つ
 	WaitForStart();
 }
 
@@ -42,7 +46,7 @@ void Player::Update()
 	// パリィのエフェクトを間引く残り時間
 	if (m_parryEffectWait > 0) { m_parryEffectWait--; }
 
-	UpdateDebugBox();
+	UpdateDebugCapsule();
 	UpdateJumpBuffer();
 	UpdateAutoRunIfActive();
 	UpdateByState();
@@ -63,21 +67,31 @@ void Player::Update()
 	UpdateWorldMatrix();
 }
 
-// 当たり判定の箱をデバッグ表示する。パリィ受付中は緑、それ以外は赤
-void Player::UpdateDebugBox()
+// デバック表示
+void Player::UpdateDebugCapsule()
 {
 	if (!SceneManager::Instance().IsDebugDraw(DebugDraw::Player)) { return; }
 
-	m_pDebugWire->AddDebugBox(
-		m_mWorld,
-		Math::Vector3(0.20f, 0.8f, 0.20f),
-		Math::Vector3(0.0f, 0.9f, 0.0f),
-		true,
+	m_pDebugWire->AddDebugCapsule(
+		m_pos + Math::Vector3(0.0f, 0.3f, 0.0f),
+		m_pos + Math::Vector3(0.0f, 1.5f, 0.0f),
+		0.3f,
 		IsParrying() ? kGreenColor : kRedColor);
+
+	m_predictTrail.ClearPoints();
 
 	for (int n = 0; n + 1 < (int)m_predictPath.size(); n++)
 	{
-		m_pDebugWire->AddDebugLine(m_predictPath[n], m_predictPath[n + 1], kBlueColor);
+		Math::Vector3 dir = m_predictPath[n + 1] - m_predictPath[n];
+		dir.y = 0.0f;
+		dir.Normalize();
+
+		Math::Matrix m = Math::Matrix::Identity;
+		// KdTrailPolygonは Right の長さの半分を幅にするので2倍で渡す
+		m.Right(Math::Vector3::Up.Cross(dir) * m_p.predictBandWidth * 2.0f);
+		m.Translation(m_predictPath[n] + Math::Vector3(0, m_p.predictBandLift, 0));
+
+		m_predictTrail.AddPoint(m);
 	}
 }
 
@@ -515,23 +529,12 @@ void Player::PostUpdate()
 // 真下へレイを撃ち、床に乗っていたらその高さへ吸着させる
 void Player::UpdateGroundRay()
 {
-	//==============
-	//レイ(光線)判定
-	//==============
 	KdCollider::RayInfo ray;
-	//レイの発射位置を設定
 	ray.m_pos = m_pos;
-	//段差の許容範囲
 	ray.m_pos.y += kStepHeight;
-	//レイの発射方向を設定
 	ray.m_dir = { 0,-1,0 };
-	//レイの長さを設定
 	ray.m_range = m_gravity + kStepHeight;
-	//当たり判定を行いたいタイプを設定
 	ray.m_type = KdCollider::TypeGround;
-
-	//デバック
-	//m_pDebugWire->AddDebugLine(ray.m_pos, ray.m_dir, ray.m_range);
 
 	// 全オブジェクトへ撃って、レイを一番手前で遮った床を取る
 	KdCollider::CollisionResult ret;
@@ -693,17 +696,23 @@ void Player::DrawEffect()
 
 	m_blobShadow.Draw(m_p.blobSize, m_p.blobFadeHeight,
 		m_p.blobMinScale, m_p.blobAlpha);
+
+	// 先読みの軌跡。デバッグ表示が入っている間だけ
+	if (SceneManager::Instance().IsDebugDraw(DebugDraw::Player))
+	{
+		KdShaderManager::Instance().m_StandardShader.DrawPolygon(
+			m_predictTrail, Math::Matrix::Identity, kRedColor);
+	}
 }
 
 void Player::OnHit()
 {
-	if (SceneManager::Instance().IsInvincible()) { return; }
-	if (IsParrying()) { return; }
+	HitBy(DeathCause::Hit);
+}
 
-	// 無敵にする
-	if (m_animState == State::Goal) { return; }
-
-	Die();
+void Player::OnShot()
+{
+	HitBy(DeathCause::Shot);
 }
 
 // 死亡処理
@@ -711,8 +720,10 @@ void Player::Die(DeathCause cause)
 {
 	if (m_alive == false) { return; }
 
+	m_deathCause = cause ;
+
 	// 奈落で落ちた時は斬撃のエフェクトを出さない。
-	if (cause == DeathCause::Hit) { PlayHitEffect(); }
+	if (cause != DeathCause::Fall) { PlayHitEffect(); }
 	// 敵撃破と同じ素材をピッチを下げて使う。
 	if (std::shared_ptr<KdSoundInstance> se = KdAudioManager::Instance().Play(GameSound::Hit))
 	{
@@ -829,4 +840,13 @@ void Player::PlayHitEffect()const
 		m_p.hitEffectSpeed,
 		false               // ループ
 	);
+}
+
+void Player::HitBy(DeathCause cause)
+{
+	if (SceneManager::Instance().IsInvincible()) { return; }
+	if (IsParrying()) { return; }
+	if (m_animState == State::Goal) { return; }
+
+	Die(cause);
 }
